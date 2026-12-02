@@ -62,7 +62,8 @@ Register an account, then run in SQLite:
 sql
 UPDATE users SET role='admin' WHERE email='your-email@example.com';
 Screenshots
-<!-- Add your screenshots here, e.g. ![Home](screenshots/home.png) -->
+<img width="920" height="481" alt="image" src="https://github.com/user-attachments/assets/7852b25b-89f9-461d-a436-c58d5f609d22" />
+
 Limitations
 Local-currency prices are sample values.
 ECB rates are reference rates, updated once per working day, not bank buy/sell rates.
