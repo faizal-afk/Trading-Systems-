@@ -5,13 +5,13 @@ A Flask + SQLite web app for browsing international products. Prices are stored 
 Demo project for learning. No real payments are taken.
 
 Features
-🛍️ Browse products from Japan, South Korea, Germany, Italy, France, UK, USA, China and Switzerland
-💱 Live INR conversion (JPY, KRW, EUR, GBP, USD, CNY, CHF) using the Frankfurter API (ECB data, no API key)
-🔎 Search by name, country or tag, and filter by category
-🤖 Recommendations using TF-IDF + cosine similarity on product name, category, description and tags
-🛡️ Fraud screening with transparent rules and a 0-100 risk score
-👤 Register / login with hashed passwords
-🧑‍💼 Admin page to approve or reject flagged orders
+ Browse products from Japan, South Korea, Germany, Italy, France, UK, USA, China and Switzerland
+ Live INR conversion (JPY, KRW, EUR, GBP, USD, CNY, CHF) using the Frankfurter API (ECB data, no API key)
+ Search by name, country or tag, and filter by category
+ Recommendations using TF-IDF + cosine similarity on product name, category, description and tags
+ Fraud screening with transparent rules and a 0-100 risk score
+ Register / login with hashed passwords
+ Admin page to approve or reject flagged orders
 Tech Stack
 
 Python · Flask · SQLite · scikit-learn · Jinja2 · HTML/CSS · REST API (Frankfurter)
