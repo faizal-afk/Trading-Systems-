@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<h1>My Orders</h1>
+{% if orders %}
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Product</th><th>Qty</th><th>Total (INR)</th><th>Rate used</th><th>Status</th><th>Risk</th><th>Date</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o.id }}</td><td>{{ o.product_name }}</td><td>{{ o.quantity }}</td>
+    <td>₹{{ '{:,.2f}'.format(o.total_inr) }}</td>
+    <td>{% if o.currency and o.fx_rate %}1 {{ o.currency }} = ₹{{ '%.4f'|format(o.fx_rate) }}{% else %}–{% endif %}</td>
+    <td><span class="badge {% if 'Pending' in o.status %}pending{% elif 'Rejected' in o.status %}rejected{% elif 'Approved' in o.status %}approved{% else %}placed{% endif %}">{{ o.status }}</span></td>
+    <td>{{ o.fraud_score }}/100{% if o.fraud_reasons %}<div class="muted">{{ o.fraud_reasons }}</div>{% endif %}</td>
+    <td class="muted">{{ o.created_at }}</td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<p class="muted">You have no orders yet. <a href="{{ url_for('home') }}">Browse products</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>International Products</h1>
+<form class="filters" method="get" action="{{ url_for('home') }}">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search by name, country, tag...">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c }}" {% if c == cat %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <button type="submit">Search</button>
+  {% if q or cat %}<a class="btn btn-light" style="padding:9px 14px;border-radius:8px" href="{{ url_for('home') }}">Clear</a>{% endif %}
+</form>
+{% if products %}
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    <span class="tag">{{ p.country }}</span><span class="tag">{{ p.category }}</span>
+    <h3><a href="{{ url_for('product', pid=p.id) }}">{{ p.name }}</a></h3>
+    <p class="muted">{{ p.description }}</p>
+    <div class="price">₹{{ '{:,.2f}'.format(p.price_inr) }}</div>
+    <div class="muted">{{ '{:,.0f}'.format(p.price_foreign) }} {{ p.currency }} · 1 {{ p.currency }} = ₹{{ '%.4f'|format(p.fx_rate) }}</div>
+    <p><a class="btn" style="display:inline-block;padding:8px 14px;border-radius:8px;margin-top:8px" href="{{ url_for('product', pid=p.id) }}">View</a></p>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No products matched your search.</p>
+{% endif %}
+{% endblock %}

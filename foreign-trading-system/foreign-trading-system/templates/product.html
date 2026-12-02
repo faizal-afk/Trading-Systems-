@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('home') }}">← Back to products</a></p>
+<div class="card detail">
+  <div>
+    <span class="tag">{{ p.country }}</span><span class="tag">{{ p.category }}</span>
+    <h1>{{ p.name }}</h1>
+    <p>{{ p.description }}</p>
+    <p class="muted">Tags: {{ p.tags }}</p>
+  </div>
+  <div>
+    <div class="price" style="font-size:1.8rem">₹{{ '{:,.2f}'.format(p.price_inr) }}</div>
+    <p class="muted">Original price: {{ '{:,.0f}'.format(p.price_foreign) }} {{ p.currency }}<br>
+      Rate: 1 {{ p.currency }} = ₹{{ '%.4f'|format(p.fx_rate) }} ({{ rate_source }}{% if rate_date %}, {{ rate_date }}{% endif %})</p>
+    {% if session.uid %}
+    <form class="buy-form" method="post" action="{{ url_for('buy', pid=p.id) }}">
+      <input type="number" name="quantity" value="1" min="1" max="20" aria-label="Quantity">
+      <button type="submit">Place demo order</button>
+    </form>
+    {% else %}
+    <p><a class="btn" style="display:inline-block;padding:9px 16px;border-radius:8px" href="{{ url_for('login') }}">Log in to order</a></p>
+    {% endif %}
+  </div>
+</div>
+<h2>You may also like</h2>
+{% if recommendations %}
+<div class="grid">
+  {% for r in recommendations %}
+  <div class="card">
+    <span class="tag">{{ r.country }}</span>
+    <h3><a href="{{ url_for('product', pid=r.id) }}">{{ r.name }}</a></h3>
+    <div class="price">₹{{ '{:,.2f}'.format(r.price_inr) }}</div>
+    <div class="muted">Similarity: {{ '%.0f'|format(r.similarity * 100) }}%</div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}<p class="muted">No similar products found.</p>{% endif %}
+{% endblock %}

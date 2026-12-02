@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Review{% endblock %}
+{% block content %}
+<h1>Flagged Orders (manual review)</h1>
+{% if flagged %}
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Buyer</th><th>Product</th><th>Qty</th><th>Total (INR)</th><th>Risk</th><th>Reasons</th><th>Decision</th></tr>
+  {% for o in flagged %}
+  <tr>
+    <td>{{ o.id }}</td><td>{{ o.buyer }}</td><td>{{ o.product_name }}</td><td>{{ o.quantity }}</td>
+    <td>₹{{ '{:,.2f}'.format(o.total_inr) }}</td><td>{{ o.fraud_score }}/100</td><td>{{ o.fraud_reasons }}</td>
+    <td><div class="actions">
+      <form method="post" action="{{ url_for('review', oid=o.id) }}"><input type="hidden" name="decision" value="approve"><button class="btn-ok" type="submit">Approve</button></form>
+      <form method="post" action="{{ url_for('review', oid=o.id) }}"><input type="hidden" name="decision" value="reject"><button class="btn-bad" type="submit">Reject</button></form>
+    </div></td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="muted">No orders are waiting for review.</p>{% endif %}
+{% endblock %}
